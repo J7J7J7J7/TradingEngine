@@ -1,0 +1,17 @@
+services:
+  trading-engine:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "9001:9001"
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: trading_engine
+      MYSQL_USER: trading
+      MYSQL_PASSWORD: trading
+    ports:
+      - "3306:3306"

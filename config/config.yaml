@@ -1,0 +1,19 @@
+server:
+  host: "0.0.0.0"
+  port: 9001
+  io_threads: 4
+
+engine:
+  symbols: ["AAPL", "MSFT", "TSLA", "NVDA"]
+  default_cash_usd: 100000
+
+storage:
+  wal_path: "logs/wal.jsonl"
+  app_log_path: "logs/trading_engine.log"
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "trading_engine"
+    user: "trading"
+    password: "trading"
+    pool_size: 4

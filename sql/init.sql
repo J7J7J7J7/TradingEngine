@@ -1,0 +1,58 @@
+CREATE DATABASE IF NOT EXISTS trading_engine;
+USE trading_engine;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS accounts (
+    user_id BIGINT PRIMARY KEY,
+    cash_available DECIMAL(20, 4) NOT NULL,
+    cash_frozen DECIMAL(20, 4) NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS positions (
+    user_id BIGINT NOT NULL,
+    symbol VARCHAR(16) NOT NULL,
+    quantity BIGINT NOT NULL DEFAULT 0,
+    frozen_quantity BIGINT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, symbol)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    order_id BIGINT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    symbol VARCHAR(16) NOT NULL,
+    side VARCHAR(8) NOT NULL,
+    price DECIMAL(20, 4) NOT NULL,
+    quantity BIGINT NOT NULL,
+    filled_quantity BIGINT NOT NULL DEFAULT 0,
+    status VARCHAR(16) NOT NULL,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS trades (
+    trade_id BIGINT PRIMARY KEY,
+    buy_order_id BIGINT NOT NULL,
+    sell_order_id BIGINT NOT NULL,
+    symbol VARCHAR(16) NOT NULL,
+    price DECIMAL(20, 4) NOT NULL,
+    quantity BIGINT NOT NULL,
+    created_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS event_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    event_type VARCHAR(32) NOT NULL,
+    order_id BIGINT NULL,
+    trade_id BIGINT NULL,
+    user_id BIGINT NULL,
+    symbol VARCHAR(16) NULL,
+    payload JSON NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

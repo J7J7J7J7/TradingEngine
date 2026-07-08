@@ -1,0 +1,35 @@
+# build
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.o
+*.so
+*.dylib
+*.a
+*.out
+*.exe
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# logs / benchmark outputs
+*.log
+benchmark/results/
+benchmark/*.json
+benchmark/*.csv
+
+# secrets
+.env
+config/*.secret

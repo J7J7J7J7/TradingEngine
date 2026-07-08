@@ -2,8 +2,6 @@
 
 TradingEngine 是一个基于 C++17 的交易系统 / 撮合引擎原型项目，重点展示高并发 WebSocket 请求接入、订单路由、撮合任务分发、限价单撮合、错误归因和压测统计能力。
 
-项目定位是简历和系统设计展示用 prototype，不是生产级交易所系统。本文中的能力描述均基于当前源码实现；压测数据来自本机环境，不代表线上部署能力。
-
 ## 项目简介
 
 TradingEngine 模拟交易系统中的核心请求链路：客户端通过 WebSocket 发送下单、撤单、盘口查询等请求，服务端完成协议解析、消息路由、按 symbol 分发撮合任务、账户冻结与结算、订单簿撮合，并返回结构化 JSON response 和 `error_code`。
@@ -230,11 +228,3 @@ TradingEngine/
 - 限价单撮合实现清晰：买盘降序、卖盘升序，价格档内 FIFO，实现价格优先、时间优先。
 - error_code 驱动失败归因：服务端返回业务错误码，压测端据此区分业务拒单和系统错误。
 - 压测指标关注稳定性：除 TPS 和延迟外，额外统计 `true_error_rate`、`connection_errors`、`timeout_errors`，避免只看吞吐数字。
-
-## 当前限制与后续方向
-
-- JSON 解析目前是轻量字符串解析，适合 prototype，后续可替换为结构化 JSON parser。
-- `MatchingEngine` 仍有共享账户、订单索引和持久化状态，异步 worker 调用 engine 时需要共享 mutex，后续可做账户分片、订单索引分片或 actor 化。
-- 当前本机极限压测显示 2000 连接开始出现连接建立失败，需要进一步区分服务端 accept/backlog、macOS poll、Python asyncio 客户端和系统网络栈限制。
-- MySQL 目前体现为表结构和 MySQLPool stub，真实落库未接入主链路。
-- Linux epoll 代码已实现，但 README 中的压测数据来自 macOS poll；后续应补充 Linux 环境下的 epoll 对比结果。
